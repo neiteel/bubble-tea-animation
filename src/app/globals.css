@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  --value: 16;
+  --design-width: 1512;
+  --design-height: 982;
+  --vw-ratio: 0.8;
+  --vh-ratio: 0;
+  --fluid: calc(
+      (
+          (
+              (100vw / var(--design-width) * (var(--value) * var(--vw-ratio))) +
+                (1 - var(--vw-ratio)) * (var(--value) * 1px)
+            ) +
+            (
+              (
+                  100vh / var(--design-height) *
+                    (var(--value) * var(--vh-ratio))
+                ) +
+                (1 - var(--vh-ratio)) * (var(--value) * 1px)
+            )
+        ) /
+        2
+    ) /
+    16;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+}
