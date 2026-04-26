@@ -1,11 +1,11 @@
 import type { Metadata } from "next"
 
-import { Inter } from "next/font/google"
+import { Noto_Sans } from "next/font/google"
 
 import "./globals.css"
 
-const inter = Inter({
-  variable: "--font-inter",
+const notoSans = Noto_Sans({
+  variable: "--font-noto",
   subsets: ["latin"],
   display: "swap",
 })
@@ -21,8 +21,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} antialiased`}>
-      <body>{children}</body>
+    <html lang="en" className={`${notoSans.variable} antialiased`}>
+      <body className="bg-black">{children}</body>
     </html>
   )
 }

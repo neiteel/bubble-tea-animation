@@ -1,9 +1,10 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 :root {
   --value: 16;
-  --design-width: 1512;
-  --design-height: 982;
+  --design-width: 1440;
+  --design-height: 780;
   --vw-ratio: 0.8;
   --vh-ratio: 0;
   --fluid: calc(
@@ -26,5 +27,24 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-noto);
+  /* --font-noto: var(--font-noto); */
+  --font-roboto-condensed: var(--font-roboto-condensed);
+}
+
+@theme {
+  --animate-shake: shake 0.5s ease-in-out infinite;
+
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0) rotateZ(0);
+    }
+    25% {
+      transform: translateX(-5px) rotateZ(5deg);
+    }
+    75% {
+      transform: translateX(5px) rotateZ(-5deg);
+    }
+  }
 }
