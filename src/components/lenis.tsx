@@ -17,11 +17,6 @@ export default function Lenis({ root, options = {} }: LenisProps) {
   const lenisRef = useRef<LenisRef>(null)
 
   useEffect(() => {
-    history.scrollRestoration = "manual"
-    window.scrollTo(0, 0)
-  }, [])
-
-  useEffect(() => {
     function update(time: number) {
       lenisRef.current?.lenis?.raf(time * 1000)
     }

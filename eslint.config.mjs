@@ -1,17 +1,12 @@
-import { FlatCompat } from "@eslint/eslintrc"
+import nextVitals from "eslint-config-next/core-web-vitals"
+import nextTs from "eslint-config-next/typescript"
+import prettier from "eslint-config-prettier/flat"
 import checkFile from "eslint-plugin-check-file"
-import { dirname } from "path"
-import { fileURLToPath } from "url"
-
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = dirname(__filename)
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-})
 
 const eslintConfig = [
-  ...compat.extends("next/core-web-vitals", "next/typescript", "prettier"),
+  ...nextVitals,
+  ...nextTs,
+  prettier,
   {
     plugins: {
       "check-file": checkFile,
@@ -25,14 +20,12 @@ const eslintConfig = [
           "**/*.{ts,tsx}": "KEBAB_CASE",
         },
         {
-          // ignore the middle extensions of the filename to support filename like bable.config.js or smoke.spec.ts
           ignoreMiddleExtensions: true,
         },
       ],
       "check-file/folder-naming-convention": [
         "error",
         {
-          // all folders within src (except __tests__)should be named in kebab-case
           "src/**/!(__tests__)": "KEBAB_CASE",
         },
       ],

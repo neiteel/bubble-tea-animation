@@ -246,6 +246,7 @@ export default function Hero() {
     { scope: scopeRef },
   )
 
+  // eslint-disable-next-line react-hooks/refs
   const handleSticker1Click = contextSafe(() => {
     if (!introCompleteRef.current || stuck) return
 
@@ -347,12 +348,7 @@ export default function Hero() {
 
   const lenis = useLenis()
 
-  useEffect(() => {
-    if (lenis) {
-      lenis.stop()
-    }
-  }, [lenis])
-
+  // eslint-disable-next-line react-hooks/refs
   const handleSticker4Click = contextSafe(() => {
     if (!introCompleteRef.current || !stuck || stuck4) return
 

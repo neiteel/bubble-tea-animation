@@ -1,7 +1,6 @@
 import Image from "next/image"
 
-type Props = {}
-export default function OutlineText({}: Props) {
+export default function OutlineText() {
   return (
     <div
       data-anime="outlineText"

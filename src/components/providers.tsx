@@ -2,11 +2,12 @@
 
 import type { LenisOptions } from "lenis"
 
-import { useRef } from "react"
+import { useEffect, useRef } from "react"
 
 import { useGSAP } from "@gsap/react"
 import gsap from "gsap"
 import ScrollTrigger from "gsap/dist/ScrollTrigger"
+import { useLenis } from "lenis/react"
 
 import GsapConfig from "./gsap-config"
 import Lenis from "./lenis"
@@ -32,6 +33,18 @@ export function Providers({
     },
     { scope: scopeRef },
   )
+
+  const lenisInstance = useLenis()
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual"
+    }
+
+    lenisInstance?.stop()
+
+    lenisInstance?.scrollTo(0, { immediate: true })
+  }, [lenisInstance])
+
   return (
     <>
       {lenis && <Lenis root options={{ syncTouch: true, ...lenisOptions }} />}
